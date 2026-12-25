@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zenbonus. — Get €20 FOR FREE straight to your account</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070d12;
+      --card-bg: rgba(15, 25, 36, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --green: #10e084;
+      --blue: #1a73e8;
+      --grad: linear-gradient(90deg, #12df82 0%, #1778f2 100%);
+      --text-main: #ffffff;
+      --text-muted: #98a6b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 80% 12%, rgba(16, 224, 132, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 20% 55%, rgba(23, 120, 242, 0.14) 0%, transparent 50%),
+        radial-gradient(circle at 75% 85%, rgba(16, 224, 132, 0.12) 0%, transparent 45%);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding-bottom: 95px;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 18px 18px 30px; }
+    .tiktok-bar { display:none; background:#2b1e0a; border-bottom:1px solid #6b4912; color:#ffd789; padding:12px 16px; font-size:.85rem; text-align:center; }
+    .toast { position:fixed; top:16px; left:50%; transform:translateX(-50%); background:var(--green); color:#04170e; font-weight:800; padding:10px 20px; border-radius:999px; font-size:.88rem; display:none; z-index:9999; box-shadow:0 10px 25px rgba(16,224,132,.35); }
+    nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; }
+    .logo { font-size:1.35rem; font-weight:800; letter-spacing:-0.5px; }
+    .logo span { color:var(--green); }
+    .nav-pill { background:rgba(16,224,132,0.1); border:1px solid rgba(16,224,132,0.3); color:var(--green); padding:7px 15px; border-radius:999px; font-size:.85rem; font-weight:700; text-decoration:none; }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(16,224,132,0.08); border:1px solid rgba(16,224,132,0.25); color:var(--green); padding:6px 14px; border-radius:999px; font-size:.74rem; font-weight:700; letter-spacing:.5px; margin-bottom:16px; }
+    .dot { width:7px; height:7px; background:var(--green); border-radius:50%; box-shadow:0 0 8px var(--green); }
+    h1 { font-size:2.25rem; font-weight:800; line-height:1.12; letter-spacing:-0.8px; margin-bottom:16px; }
+    h1 span { color:var(--green); }
+    .hero-p { color:var(--text-muted); font-size:.98rem; margin-bottom:20px; }
+    .hero-p strong { color:#fff; }
+    .garnish-box { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:13px 15px; font-size:.88rem; color:#dce4ee; margin-bottom:22px; }
+    .btn-grad { display:block; width:100%; text-align:center; background:var(--grad); color:#fff; font-weight:800; font-size:1.05rem; padding:17px; border-radius:16px; text-decoration:none; box-shadow:0 8px 28px rgba(18,223,130,0.25); border:none; cursor:pointer; }
+    .trust-list { margin-top:16px; display:grid; gap:6px; font-size:.83rem; color:var(--text-muted); }
+    .card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:20px; padding:20px; margin-top:20px; backdrop-filter:blur(12px); }
+    .ref-title { font-size:.75rem; font-weight:700; letter-spacing:.6px; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px; }
+    .ref-url { font-family:monospace; font-size:.9rem; color:#e6eef8; word-break:break-all; margin-bottom:14px; }
+    .btn-copy { width:100%; background:rgba(16,224,132,0.1); border:1px solid rgba(16,224,132,0.35); color:var(--green); padding:12px; border-radius:12px; font-weight:700; font-size:.9rem; cursor:pointer; }
+    .zen-notif-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+    .zen-app { display:flex; align-items:center; gap:12px; }
+    .zen-z { width:40px; height:40px; border-radius:11px; background:linear-gradient(135deg,#2b86ff,#0f52ba); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.25rem; }
+    .instant-pill { background:rgba(16,224,132,0.12); color:var(--green); font-size:.72rem; font-weight:800; padding:5px 10px; border-radius:999px; }
+    .bal-label { font-size:.72rem; font-weight:700; letter-spacing:.7px; color:var(--text-muted); text-transform:uppercase; }
+    .bal-amount { font-size:2.3rem; font-weight:800; color:var(--green); line-height:1.1; margin:4px 0; }
+    .bal-sub { font-size:.82rem; color:var(--text-muted); margin-bottom:16px; }
+    .check-row { display:flex; justify-content:space-between; font-size:.88rem; padding:7px 0; border-top:1px solid rgba(255,255,255,0.05); }
+    .check-row span:last-child { color:var(--green); font-weight:700; }
+    .pill-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+    .mini-pill { background:rgba(255,255,255,0.04); border:1px solid var(--card-border); border-radius:12px; padding:9px; text-align:center; font-size:.8rem; font-weight:600; }
+    .eyebrow { color:var(--green); font-size:.75rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; margin:36px 0 8px; }
+    h2 { font-size:1.7rem; font-weight:800; line-height:1.2; margin-bottom:18px; }
+    h2 span { color:var(--green); }
+    .step-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:18px; padding:20px; margin-bottom:14px; }
+    .step-num { color:var(--green); font-weight:800; font-size:.85rem; letter-spacing:1.5px; margin-bottom:8px; }
+    .step-card h3 { font-size:1.08rem; font-weight:700; margin-bottom:8px; }
+    .step-card p { color:var(--text-muted); font-size:.9rem; }
+    .trick { background:rgba(16,224,132,0.06); border:1px solid rgba(16,224,132,0.2); border-radius:12px; padding:12px; margin-top:12px; font-size:.86rem; color:#d8e3f0; }
+    .trick strong { color:var(--green); }
+    .tg-card { background:linear-gradient(180deg, rgba(20,45,75,0.75) 0%, rgba(13,24,38,0.9) 100%); border:1px solid rgba(42,171,238,0.3); border-radius:20px; padding:22px; margin-top:22px; }
+    .tg-icon { width:44px; height:44px; background:#2aabee; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:14px; }
+    .btn-tg { display:block; width:100%; background:#2aabee; color:#fff; text-align:center; font-weight:800; padding:15px; border-radius:14px; text-decoration:none; margin-top:16px; font-size:.95rem; }
+    .btn-wa { display:block; width:100%; background:#22c55e; color:#04170c; text-align:center; font-weight:800; padding:15px; border-radius:14px; text-decoration:none; margin-top:16px; font-size:.95rem; }
+    details { background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:16px 18px; margin-bottom:10px; }
+    summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:12px; font-weight:700; font-size:.95rem; }
+    summary::-webkit-details-marker { display:none; }
+    .faq-plus { min-width:28px; height:28px; border-radius:50%; background:rgba(16,224,132,0.14); color:var(--green); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; }
+    details[open] .faq-plus { background:var(--green); color:#04170e; }
+    details p { margin-top:12px; color:var(--text-muted); font-size:.88rem; }
+    .warn-box { margin-top:10px; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); color:#fcd34d; padding:10px 12px; border-radius:10px; font-size:.84rem; }
+    footer { text-align:center; color:var(--text-muted); font-size:.8rem; margin-top:34px; }
+    .sticky { position:fixed; bottom:0; left:0; right:0; background:rgba(7,13,18,0.92); backdrop-filter:blur(14px); border-top:1px solid var(--card-border); padding:12px 18px; z-index:999; }
+    .sticky-in { max-width:480px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
+    .sticky-left strong { display:block; font-size:1rem; font-weight:800; }
+    .sticky-left span { font-size:.78rem; color:var(--green); font-weight:600; }
+    .sticky-cta { background:var(--grad); color:#fff; font-weight:800; font-size:.9rem; padding:12px 18px; border-radius:12px; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">✓ Link copied to clipboard!</div>
+  <div id="tiktokBar" class="tiktok-bar">⚠ You're in the TikTok browser! Tap the 3 dots (<strong>•••</strong>) top right → <strong>Open in browser</strong> (Chrome / Safari) so the bonus link works.</div>
+
+  <div class="wrap">
+    <nav>
+      <div class="logo">zen<span>bonus.</span></div>
+      <a href="https://www.zen.com/invite/?referralCode=74E6385W58" class="nav-pill" target="_blank" rel="noopener">Claim bonus →</a>
+    </nav>
+
+    <div class="hero-badge"><span class="dot"></span> ⚡ DONE IN 5 MINUTES • INSTANT BONUS</div>
+    <h1>Want <span>€20 FOR FREE</span> straight to your account?</h1>
+    <p class="hero-p">Get a <strong>guaranteed €20</strong> when you open a ZEN.COM account via the invite link. No minimum payment amount—the whole process takes just <strong>5 minutes</strong> and the money arrives <strong>INSTANTLY</strong>!</p>
+
+    <div class="garnish-box">⭐ Great alternative if you have frozen or garnished local bank accounts (European LT IBAN)!</div>
+
+    <a href="https://www.zen.com/invite/?referralCode=74E6385W58" class="btn-grad" target="_blank" rel="noopener">I want my €20 now →</a>
+    <div class="trust-list">
+      <div>🛡 EU-authorized financial institution</div>
+      <div>✨ European LT IBAN • Zero fees</div>
+    </div>
+
+    <div class="card">
+      <div class="ref-title">🔗 YOUR INVITE LINK</div>
+      <div class="ref-url">https://www.zen.com/invite/?referralCode=74E6385W58</div>
+      <button class="btn-copy" onclick="copyLink()">📋 Copy invite link</button>
+    </div>
+
+    <div class="card">
+      <div class="zen-notif-top">
+        <div class="zen-app">
+          <div class="zen-z">Z</div>
+          <div><div style="font-weight:700;font-size:.92rem;">ZEN.COM</div><div style="font-size:.78rem;color:var(--text-muted);">Notification • now</div></div>
+        </div>
+        <div class="instant-pill">⚡ INSTANT</div>
+      </div>
+      <div class="bal-label">NEW AVAILABLE BALANCE</div>
+      <div class="bal-amount">+€20.00</div>
+      <div class="bal-sub">• Bonus credited instantly</div>
+      <div class="check-row"><span>✅ ZEN virtual card</span><span>Activated</span></div>
+      <div class="check-row"><span>✅ 3 / 3 payments made</span><span>Completed</span></div>
+      <div class="check-row"><span>✅ €20 Bonus</span><span>Credited</span></div>
+      <div class="pill-row">
+        <div class="mini-pill">💶 LT IBAN • EUR</div>
+        <div class="mini-pill">💳 Spend immediately</div>
+      </div>
+    </div>
+
+    <div class="eyebrow">QUICK GUIDE • 4 STEPS</div>
+    <h2>How to get your <span>€20</span> in 5 minutes</h2>
+
+    <div class="step-card">
+      <div class="step-num">0 1</div>
+      <h3>Open your account via the invite link</h3>
+      <p>Tap the button above, download the official ZEN.COM app, and create your account. Identity verification takes just 2–3 minutes.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">0 2</div>
+      <h3>Activate your ZEN virtual card</h3>
+      <p>As soon as your account is approved, activate a free virtual card straight from the app (no waiting for a courier).</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">0 3</div>
+      <h3>Top up your account with a few cents (Revolut or any bank)</h3>
+      <p>Open the ZEN.COM app, tap on the "EUR" currency, copy your ZEN IBAN, and transfer a tiny amount from Revolut or any other bank (you can send as little as €0.60 / 60 cents—the transfer arrives immediately).</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">0 4</div>
+      <h3>Make 3 small payments (no minimum amount!)</h3>
+      <p>Complete 3 online or in-store transactions using your ZEN virtual card.</p>
+      <div class="trick"><strong>💡 QUICK TRICK — OPTION 1 (TikTok):</strong> Buy 5 TikTok coins 3 separate times (approx. €0.08 per transaction) using your ZEN virtual card! Total cost: ~€0.25, and you get your €20 INSTANTLY!</div>
+      <div class="trick"><strong>⚡ OPTION 2 (If TikTok doesn't work):</strong> Open your browser (Chrome / Safari), search for <strong>Teach for Romania</strong>, tap <strong>Donate</strong>, select <strong>Once</strong> (one-time payment), enter the amount <strong>1</strong> (1 RON, which is ~€0.20 / £0.17 — ZEN converts it automatically, and it works from the UK or anywhere in Europe!), fill in any placeholder name/email, and make <strong>3 separate payments of 1 RON</strong> (~€0.60 total) using your ZEN virtual card details!</div>
+    </div>
+
+    <a href="https://www.zen.com/invite/?referralCode=74E6385W58" class="btn-grad" target="_blank" rel="noopener" style="margin-top:18px;">Open ZEN account now →</a>
+
+    <div class="tg-card">
+      <div class="tg-icon">✈️</div>
+      <h3 style="font-size:1.25rem;margin-bottom:10px;">💬 Need help or don't have the €0.60 to make the payments?</h3>
+      <p style="color:#c5d3e3;font-size:.9rem;">If you run into any trouble signing up or don't have a way to send yourself the €0.60 for the 3 payments, message me directly on Telegram! <strong style="color:#38bdf8;">I'll transfer the €0.60</strong> to your ZEN account myself so you can claim your <strong>€20 bonus</strong>.</p>
+      <a href="https://t.me" class="btn-tg" target="_blank" rel="noopener">Message me on Telegram (@suport_zen) →</a>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:1.2rem;margin-bottom:8px;">Spread the word</h3>
+      <p style="color:var(--text-muted);font-size:.9rem;">Send the €20 bonus to your friends too—just tap the button, the message with your invite link is already written and ready to send on WhatsApp.</p>
+      <a id="waBtn" href="#" class="btn-wa" target="_blank" rel="noopener">📲 Share on WhatsApp</a>
+    </div>
+
+    <div class="eyebrow" style="text-align:center;">FAQ</div>
+    <h2 style="text-align:center;margin-bottom:6px;">Frequently Asked Questions</h2>
+    <p style="text-align:center;color:var(--text-muted);font-size:.9rem;margin-bottom:20px;">Everything you need to know to claim your €20 hassle-free.</p>
+
+    <details>
+      <summary><span>How do I transfer money to ZEN (from Revolut or another bank)?</span><span class="faq-plus">+</span></summary>
+      <p>Open the ZEN app, tap on the <strong>EUR</strong> currency, and copy <strong>your LT IBAN</strong>. Then go to Revolut (or any banking app), go to bank transfers, select <strong>EUR</strong> as the currency and <strong>Lithuania</strong> as the recipient country. Paste the copied IBAN, enter your first and last name, and send <strong>€0.60</strong> (60 cents).</p>
+      <div class="warn-box">⚠ <strong>Important:</strong> Make sure you send in <strong>EUR</strong> (your bank will convert automatically if you hold GBP or another currency). Sending in a non-EUR currency may cause the transfer to fail!</div>
+    </details>
+
+    <details>
+      <summary><span>What if I don't have Revolut or money on my card to top up ZEN?</span><span class="faq-plus">+</span></summary>
+      <p>Message me directly on Telegram (<strong>@suport_zen</strong>) right after you open your account and activate your virtual card. I'll send you the €0.60 to your ZEN account myself so you can complete your 3 payments and claim the bonus!</p>
+    </details>
+
+    <details>
+      <summary><span>What if I have frozen or garnished local bank accounts?</span><span class="faq-plus">+</span></summary>
+      <p>ZEN.COM is an EU-authorized financial institution (licensed in Lithuania) that gives you a European IBAN (LT), completely separate from your local banks. You can receive the bonus and use your ZEN virtual card without any issues.</p>
+    </details>
+
+    <details>
+      <summary><span>Can I withdraw or spend the €20 immediately?</span><span class="faq-plus">+</span></summary>
+      <p>Yes! As soon as your 3rd payment is processed, the €20 hits your account instantly. You can spend it online, add it to Apple Pay / Google Pay for in-store purchases, or transfer it to any other account.</p>
+    </details>
+
+    <footer>zenbonus. • Informational page for the ZEN.COM referral campaign</footer>
+  </div>
+
+  <div class="sticky">
+    <div class="sticky-in">
+      <div class="sticky-left"><strong>€20 FREE</strong><span>in 5 minutes • instant</span></div>
+      <a href="https://www.zen.com/invite/?referralCode=74E6385W58" class="sticky-cta" target="_blank" rel="noopener">Claim bonus now →</a>
+    </div>
+  </div>
+
+  <script>
+    const refLink = "https://www.zen.com/invite/?referralCode=74E6385W58";
+    if (/tiktok|musical_ly|bytedance/i.test(navigator.userAgent)) {
+      document.getElementById("tiktokBar").style.display = "block";
+    }
+    function copyLink() {
+      navigator.clipboard.writeText(refLink).then(() => {
+        const t = document.getElementById("toast");
+        t.style.display = "block";
+        setTimeout(() => { t.style.display = "none"; }, 2500);
+      });
+    }
+    const msg = encodeURIComponent("Yo! Get €20 FOR FREE in 5 minutes with ZEN.COM. Open an account using my link and make 3 tiny payments (~€0.20 each) to get €20 credited instantly: " + refLink);
+    document.getElementById("waBtn").href = "https://whatsapp.com" + msg;
+    document.querySelectorAll("details").forEach(d => {
+      d.addEventListener("toggle", () => {
+        d.querySelector(".faq-plus").textContent = d.open ? "✕" : "+";
+      });
+    });
+  </script>
+</body>
+</html>
+    <div class="step-card">
+      <div class="step-num">0 4</div>
+      <h3>Make 3 small payments (no minimum amount!)</h3>
+      <p>Complete 3 online or in-store transactions using your ZEN virtual card.</p>
+      <div class="trick"><strong>💡 QUICK TRICK — OPTION 1 (TikTok):</strong> Buy 5 TikTok coins 3 separate times (approx. €0.08 per transaction) using your ZEN virtual card! Total cost: ~€0.25, and you get your €20 INSTANTLY!</div>
+      <div class="trick"><strong>⚡ OPTION 2 (If TikTok doesn't work):</strong> Open your browser (Chrome / Safari), search for <strong>Teach for Romania</strong>, tap <strong>Donate</strong>, select <strong>Once</strong> (one-time payment), enter the amount <strong>1</strong> (1 RON, which is ~€0.20 / £0.17 — ZEN converts it automatically, and it works from the UK or anywhere in Europe!), fill in any placeholder name/email, and make <strong>3 separate payments of 1 RON</strong> (~€0.60 total) using your ZEN virtual card details!</div>
+    </div>
+
+    <a href="https://zen.com" class="btn-grad" target="_blank" rel="noopener" style="margin-top:18px;">Open ZEN account now →</a>
+
+    <div class="tg-card">
+      <div class="tg-icon">✈️</div>
+      <h3 style="font-size:1.25rem;margin-bottom:10px;">💬 Need help or don't have the €0.60 to make the payments?</h3>
+      <p style="color:#c5d3e3;font-size:.9rem;">If you run into any trouble signing up or don't have a way to send yourself the €0.60 for the 3 payments, message me directly on Telegram! <strong style="color:#38bdf8;">I'll transfer the €0.60</strong> to your ZEN account myself so you can claim your <strong>€20 bonus</strong>.</p>
+      <a href="https://t.me" class="btn-tg" target="_blank" rel="noopener">Message me on Telegram (@suport_zen) →</a>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:1.2rem;margin-bottom:8px;">Spread the word</h3>
+      <p style="color:var(--text-muted);font-size:.9rem;">Send the €20 bonus to your friends too—just tap the button, the message with your invite link is already written and ready to send on WhatsApp.</p>
+      <a id="waBtn" href="#" class="btn-wa" target="_blank" rel="noopener">📲 Share on WhatsApp</a>
+    </div>
+
+    <div class="eyebrow" style="text-align:center;">FAQ</div>
+    <h2 style="text-align:center;margin-bottom:6px;">Frequently Asked Questions</h2>
+    <p style="text-align:center;color:var(--text-muted);font-size:.9rem;margin-bottom:20px;">Everything you need to know to claim your €20 hassle-free.</p>
+
+    <details>
+      <summary><span>How do I transfer money to ZEN (from Revolut or another bank)?</span><span class="faq-plus">+</span></summary>
+      <p>Open the ZEN app, tap on the <strong>EUR</strong> currency, and copy <strong>your LT IBAN</strong>. Then go to Revolut (or any banking app), go to bank transfers, select <strong>EUR</strong> as the currency and <strong>Lithuania</strong> as the recipient country. Paste the copied IBAN, enter your first and last name, and send <strong>€0.60</strong> (60 cents).</p>
+      <div class="warn-box">⚠ <strong>Important:</strong> Make sure you send in <strong>EUR</strong> (your bank will convert automatically if you hold GBP or another currency). Sending in a non-EUR currency may cause the transfer to fail!</div>
+    </details>
+
+    <details>
+      <summary><span>What if I don't have Revolut or money on my card to top up ZEN?</span><span class="faq-plus">+</span></summary>
+      <p>Message me directly on Telegram (<strong>@suport_zen</strong>) right after you open your account and activate your virtual card. I'll send you the €0.60 to your ZEN account myself so you can complete your 3 payments and claim the bonus!</p>
+    </details>
+
+    <details>
+      <summary><span>What if I have frozen or garnished local bank accounts?</span><span class="faq-plus">+</span></summary>
+      <p>ZEN.COM is an EU-authorized financial institution (licensed in Lithuania) that gives you a European IBAN (LT), completely separate from your local banks. You can receive the bonus and use your ZEN virtual card without any issues.</p>
+    </details>
+
+    <details>
+      <summary><span>Can I withdraw or spend the €20 immediately?</span><span class="faq-plus">+</span></summary>
+      <p>Yes! As soon as your 3rd payment is processed, the €20 hits your account instantly. You can spend it online, add it to Apple Pay / Google Pay for in-store purchases, or transfer it to any other account.</p>
+    </details>
+
+    <footer>zenbonus. • Informational page for the ZEN.COM referral campaign</footer>
+  </div>
+
+  <div class="sticky">
+    <div class="sticky-in">
+      <div class="sticky-left"><strong>€20 FREE</strong><span>in 5 minutes • instant</span></div>
+      <a href="https://zen.com" class="sticky-cta" target="_blank" rel="noopener">Claim bonus now →</a>
+    </div>
+  </div>
+
+  <script>
+    const refLink = "https://zen.com";
+    if (/tiktok|musical_ly|bytedance/i.test(navigator.userAgent)) {
+      document.getElementById("tiktokBar").style.display = "block";
+    }
+    function copyLink() {
+      navigator.clipboard.writeText(refLink).then(() => {
+        const t = document.getElementById("toast");
+        t.style.display = "block";
+        setTimeout(() => { t.style.display = "none"; }, 2500);
+      });
+    }
+    const msg = encodeURIComponent("Yo! Get €20 FOR FREE in 5 minutes with ZEN.COM. Open an account using my link and make 3 tiny payments (~€0.20 each) to get €20 credited instantly: " + refLink);
+    document.getElementById("waBtn").href = "https://whatsapp.com" + msg;
+    document.querySelectorAll("details").forEach(d => {
+      d.addEventListener("toggle", () => {
+        d.querySelector(".faq-plus").textContent = d.open ? "✕" : "+";
+      });
+    });
+  </script>
+</body>
+</html>
